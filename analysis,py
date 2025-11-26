@@ -1,0 +1,57 @@
+import marimo
+
+__generated_with = "0.8.0"
+app = marimo.App(width="medium")
+
+@app.cell
+def __():
+    import marimo as mo
+
+    # Contact Email: 25ds1000058@ds.study.iitm.ac.in
+    return mo,
+
+
+@app.cell
+def __(mo):
+    # CELL 1: Interactive Input
+    # We create a slider widget here. This is the source of our data flow.
+    slider = mo.ui.slider(start=1, end=20, step=1, label="Data Points (N)")
+    
+    # Outputting the slider object at the end of the cell displays it
+    slider
+    return slider,
+
+
+@app.cell
+def __(slider):
+    # CELL 2: Variable Dependency (Data Transformation)
+    # This cell depends on 'slider'. Marimo guarantees this runs 
+    # automatically whenever the slider value changes.
+    
+    n = slider.value
+    
+    # Let's calculate a simple non-linear relationship: y = n^2
+    result = n ** 2
+    return n, result
+
+
+@app.cell
+def __(mo, n, result):
+    # CELL 3: Dynamic Visualization
+    # This cell depends on 'n' and 'result'. It updates the Markdown 
+    # text and the visual indicator dynamically.
+    
+    mo.md(
+        f"""
+        ### Reactive Analysis Report
+        
+        The dataset has been updated based on your input.
+        
+        - **Input Variable ($N$):** {n}
+        - **Calculated Output ($N^2$):** {result}
+        
+        **Visual Magnitude:**
+        {'🟦' * n}
+        """
+    )
+    return
